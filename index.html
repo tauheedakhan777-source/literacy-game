@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Literacy Game</title>
+<style>
+body{font-family:Arial;text-align:center;background:#fef3c7;padding:20px}
+h1{color:#7c3aed}
+.box{background:white;max-width:600px;margin:auto;padding:20px;border-radius:15px;box-shadow:0 4px 10px #ccc}
+button{padding:12px 20px;margin:8px;border:none;border-radius:10px;background:#7c3aed;color:white;font-size:16px;cursor:pointer}
+button:hover{background:#5b21b6}
+.opt{background:#ede9fe;color:#333;width:100%}
+.correct{background:#22c55e!important;color:white}
+.wrong{background:#ef4444!important;color:white}
+select{padding:10px;font-size:16px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>📚 Literacy Game</h1>
+<p>Teaching Literacy Skills - Quiz Game</p>
+
+<div id="start">
+<label>Choose Level: </label>
+<select id="level">
+<option value="Primary">Primary</option>
+<option value="Secondary">Secondary</option>
+<option value="Higher">Higher</option>
+</select><br><br>
+<label>Choose Category: </label>
+<select id="cat">
+<option>Vocabulary</option>
+<option>Reading</option>
+<option>Writing</option>
+<option>Grammar</option>
+<option>Spelling</option>
+<option>Comprehension</option>
+</select><br><br>
+<button onclick="start()">Start Game ▶</button>
+</div>
+
+<div id="quiz" style="display:none">
+<h2 id="q"></h2>
+<div id="opts"></div>
+<p id="score"></p>
+<button onclick="next()">Next ➡</button>
+</div>
+
+<div id="end" style="display:none">
+<h2>🎉 Game Finished!</h2>
+<p id="final"></p>
+<button onclick="location.reload()">Play Again</button>
+</div>
+</div>
+
+<script>
+let questions=[
+{q:"Which word is a Noun?",o:["Run","Happy","Book","Quickly"],a:2},
+{q:"Choose correct spelling",o:["Skul","School","Scool","Schol"],a:1},
+{q:"What is opposite of Hot?",o:["Cold","Big","Fast","Happy"],a:0},
+{q:"Which is a Verb?",o:["Table","Jump","Blue","Pen"],a:1},
+{q:"Complete: The cat ___ sleeping",o:["is","are","am","be"],a:0},
+{q:"Which word starts with letter B?",o:["Apple","Ball","Cat","Dog"],a:1},
+{q:"Past tense of Go?",o:["Goed","Went","Going","Gone to"],a:1},
+{q:"Which is a sentence?",o:["The boy runs.","boy run","runs boy","boy"],a:0},
+{q:"Synonym of Happy?",o:["Sad","Joyful","Angry","Tired"],a:1},
+{q:"Which is a vowel?",o:["B","C","A","D"],a:2}
+];
+let i=0,score=0;
+function start(){
+document.getElementById("start").style.display="none";
+document.getElementById("quiz").style.display="block";
+show();
+}
+function show(){
+document.getElementById("q").innerText="Q"+(i+1)+": "+questions[i].q;
+let h="";
+questions[i].o.forEach((op,idx)=>{
+h+='<button class="opt" onclick="check(this,'+idx+')">'+op+'</button><br>';
+});
+document.getElementById("opts").innerHTML=h;
+document.getElementById("score").innerText="Score: "+score+" / "+questions.length;
+}
+function check(btn,idx){
+let btns=document.querySelectorAll(".opt");
+btns.forEach(b=>b.disabled=true);
+if(idx==questions[i].a){btn.classList.add("correct");score++;}
+else{btn.classList.add("wrong");btns[questions[i].a].classList.add("correct");}
+document.getElementById("score").innerText="Score: "+score+" / "+questions.length;
+}
+function next(){
+i++;
+if(i<questions.length){show();}
+else{
+document.getElementById("quiz").style.display="none";
+document.getElementById("end").style.display="block";
+document.getElementById("final").innerText="Your Score: "+score+" out of "+questions.length+" | Level: "+document.getElementById("level").value+" | Category: "+document.getElementById("cat").value;
+}
+}
+</script>
+</body>
+</html>
